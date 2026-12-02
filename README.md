@@ -2,7 +2,7 @@
 
 [Live demo](https://pyforge-nu.vercel.app/)
 
-432 lessons across Python, DSA, FastAPI, AI/ML, SQL and Developer Tools. React frontend, browser Python execution via Pyodide, optional FastAPI/SQLAlchemy backend.
+462 lessons across Python, DSA, FastAPI, AI/ML, SQL and Developer Tools. React frontend, browser Python execution via Pyodide, optional FastAPI/SQLAlchemy backend.
 
 ## Local setup
 Install Node.js 22 and Python 3.12.
