@@ -31,7 +31,7 @@ export const sqlBatchFour = [
     "starter": "import sqlite3\nconn=sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT UNIQUE, price INTEGER CHECK(price>=0))')\nconn.executemany('INSERT INTO items VALUES (?,?,?)',[(1,'Pen',10),(2,'Book',30),(3,'Bag',30)])\nconn.commit()\ndef query():\n    pass",
     "hint": "Use the SQL feature named in the title.",
     "solution": "import sqlite3\nconn=sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT UNIQUE, price INTEGER CHECK(price>=0))')\nconn.executemany('INSERT INTO items VALUES (?,?,?)',[(1,'Pen',10),(2,'Book',30),(3,'Bag',30)])\nconn.commit()\ndef query():\n    conn.execute('UPDATE items SET price=99 WHERE id=1')\n    conn.rollback()",
-    "tests": "query()\nassert conn.execute('SELECT price FROM items WHERE id=1').fetchone()==(10,)",
+    "tests": "statements=[]\nconn.set_trace_callback(statements.append)\nquery()\nconn.set_trace_callback(None)\nassert any(s.upper().startswith('UPDATE') for s in statements), 'Perform the update before rollback'\nassert any(s.upper().startswith('ROLLBACK') for s in statements), 'Rollback the transaction'\nassert conn.execute('SELECT price FROM items WHERE id=1').fetchone()==(10,)",
     "question": "Which operation is required?",
     "options": [
       "Change item 1 price then roll back the change.",
@@ -52,7 +52,7 @@ export const sqlBatchFour = [
     "starter": "import sqlite3\nconn=sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT UNIQUE, price INTEGER CHECK(price>=0))')\nconn.executemany('INSERT INTO items VALUES (?,?,?)',[(1,'Pen',10),(2,'Book',30),(3,'Bag',30)])\nconn.commit()\ndef query():\n    pass",
     "hint": "Use the SQL feature named in the title.",
     "solution": "import sqlite3\nconn=sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT UNIQUE, price INTEGER CHECK(price>=0))')\nconn.executemany('INSERT INTO items VALUES (?,?,?)',[(1,'Pen',10),(2,'Book',30),(3,'Bag',30)])\nconn.commit()\ndef query():\n    conn.execute('SAVEPOINT trial')\n    conn.execute(\"INSERT INTO items VALUES (4,'Pencil',5)\")\n    conn.execute('ROLLBACK TO trial')\n    conn.execute('RELEASE trial')",
-    "tests": "query()\nassert conn.execute('SELECT COUNT(*) FROM items').fetchone()==(3,)",
+    "tests": "statements=[]\nconn.set_trace_callback(statements.append)\nquery()\nconn.set_trace_callback(None)\nassert any(s.upper().startswith('SAVEPOINT') for s in statements), 'Create a savepoint'\nassert any(s.upper().startswith('INSERT') for s in statements), 'Insert a row'\nassert any(s.upper().startswith('ROLLBACK TO') for s in statements), 'Rollback to the savepoint'\nassert conn.execute('SELECT COUNT(*) FROM items').fetchone()==(3,)",
     "question": "Which operation is required?",
     "options": [
       "Insert a new item then undo only that insert using a savepoint.",
