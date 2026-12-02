@@ -1,34 +1,33 @@
-# PyForge — local learning edition
-React + FastAPI + SQLAlchemy, with MySQL support and SQLite fallback. 16 lessons, four tracks, quizzes, executable Python challenges, XP, saved drafts and rule-based recommendations.
+# PyForge — personal developer learning lab
 
-## Windows setup (PowerShell)
-Install Node.js 20+ and Python 3.11 or 3.12. Extract this ZIP. Open two terminals in the extracted pyforge directory.
+[Live demo](https://pyforge-nu.vercel.app/)
 
-Terminal 1:
-```powershell
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
-```
-Terminal 2:
-```powershell
+432 lessons across Python, DSA, FastAPI, AI/ML, SQL and Developer Tools. React frontend, browser Python execution via Pyodide, optional FastAPI/SQLAlchemy backend.
+
+## Local setup
+Install Node.js 22 and Python 3.12.
+```sh
 cd frontend
 npm install
 npm run dev
 ```
-Open http://127.0.0.1:5173. API docs: http://127.0.0.1:8000/docs.
+Open http://localhost:5173. Internet is required for Pyodide and packages. Progress and drafts are browser-local; export a backup from the dashboard before changing devices.
 
-## MySQL (optional but supported)
-Before starting backend, create database in MySQL:
-```sql
-CREATE DATABASE pyforge CHARACTER SET utf8mb4;
+Optional backend (not used by the current learning frontend):
+```sh
+cd backend
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
-Copy backend/.env.example to backend/.env and replace username/password. URL-encode special characters in password. Use a dedicated database user with permissions on pyforge. If no DATABASE_URL is supplied, SQLite is used automatically. Switching databases does not migrate progress.
+SQLite is the default; set DATABASE_URL for MySQL and CORS_ORIGINS for allowed origins. The progress API is unauthenticated and not suitable for shared public progress storage.
 
-## Notes
-- Internet needed for initial npm/pip installs and Pyodide runtime/packages from CDN. No paid API needed.
-- Python runs in a browser worker, not on the backend. Stop terminates the worker. FastAPI challenges are service-layer simulations; real API practice can be done using this project's backend and Swagger UI.
-- Adaptive logic recommends the first unfinished lesson, prioritizing unfinished lessons with repeated attempts. It is rule-based, not AI tutoring. XP is awarded once per passed quiz and coding challenge. Tests are visible in source, not secure assessments.
-- Single-user local application, no login or multi-user isolation. Do not expose publicly. Progress endpoint trusts local client. Drafts save on explicit Save draft, correct quiz or test submission. No automatic deployment.
-- Extend curriculum in frontend/src/lessons.js.
+## Quality checks
+From frontend: npm run build; node scripts/validate.mjs.
+From backend: python -m pytest.
+Lesson records live in frontend/src/lessons.js and imported batches; walkthroughs in guides.js and batch exports. Keep IDs stable, include boundary tests and plausible quiz distractors. Package-dependent browser exercises need separate browser testing.
+
+## Limitations
+Local-first, no accounts or cross-device sync. Tests are visible, not secure assessments. Recommendations are rule-based. Postman and Alembic exercises include simulations; use actual tools locally. Offline execution is not guaranteed.
