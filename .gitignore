@@ -1,0 +1,19 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Node.js
+node_modules/
+dist/
+
+# IDE
+.vscode/
