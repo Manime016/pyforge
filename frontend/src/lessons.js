@@ -1,3 +1,4 @@
+import {devToolsTwo} from './devToolsTwo.js';
 import {devToolsOne} from './devToolsOne.js';
 import {sqlBatchFour} from './sqlBatchFour.js';
 import {sqlBatchThree} from './sqlBatchThree.js';
@@ -119,3 +120,5 @@ lessons.push(...sqlBatchThree);
 lessons.push(...sqlBatchFour);
 
 lessons.push(...devToolsOne);
+
+lessons.push(...devToolsTwo);
