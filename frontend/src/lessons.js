@@ -1,3 +1,4 @@
+import {batchFiveB} from './batchFiveB.js';
 import {batchFiveA} from './batchFiveA.js';
 import {batchFour} from './batchFour.js';
 import {batchThree} from './batchThree.js';
@@ -98,3 +99,5 @@ lessons.push(...batchThree);
 lessons.push(...batchFour);
 
 lessons.push(...batchFiveA);
+
+lessons.push(...batchFiveB);
