@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 engine=create_engine(os.getenv('DATABASE_URL','sqlite:///./pyforge.db'),pool_pre_ping=True)
 app=FastAPI(title='PyForge API')
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173','https://pyforge-nu.vercel.app'],allow_methods=['*'],allow_headers=['*'])
+app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173','https://pyforge-nu.vercel.app','https://pyforge-r93luk43k-manime016s-projects.vercel.app'],allow_methods=['*'],allow_headers=['*'])
 @app.on_event('startup')
 def setup():
     with engine.begin() as c:
