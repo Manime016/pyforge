@@ -1,3 +1,4 @@
+import {batchFiveBGuides} from './batchFiveB.js';
 import {batchFiveAGuides} from './batchFiveA.js';
 import {batchFourGuides} from './batchFour.js';
 import {batchThreeGuides} from './batchThree.js';
@@ -28,3 +29,5 @@ Object.assign(guides,batchThreeGuides);
 Object.assign(guides,batchFourGuides);
 
 Object.assign(guides,batchFiveAGuides);
+
+Object.assign(guides,batchFiveBGuides);
