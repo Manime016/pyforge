@@ -714,22 +714,22 @@ export const batchFour = [
     "packages": []
   },
   {
-    "id": "AI/ML-train-test-split",
+    "id": "AI/ML-chronological-holdout-split",
     "track": "AI/ML",
     "level": 3,
-    "title": "Train test split",
-    "concept": "Keep features and labels aligned; randomize or preserve chronology according to the task.",
-    "example": "# Worked example\nsplit_data([1,2,3],[0,1,0],2)==([1,2],[3],[0,1],[0])",
-    "task": "Split paired samples at an explicit training count.",
-    "starter": "def split_data(x,y,n):\n    pass",
-    "hint": "Keep features and labels aligned; randomize or preserve chronology according to the task.",
-    "solution": "def split_data(x,y,n):\n    return x[:n],x[n:],y[:n],y[n:]",
-    "tests": "assert split_data([1,2,3],[0,1,0],2)==([1,2],[3],[0,1],[0])\nassert split_data([],[],0)==([],[],[],[])",
-    "question": "Which principle applies to train test split?",
+    "title": "Chronological holdout split",
+    "concept": "Time-series evaluation trains on earlier observations and evaluates on later observations to avoid future leakage.",
+    "example": "holdout([(3,30),(1,10),(2,20)],2)",
+    "task": "Sort timestamp-value pairs and return earlier training and later test partitions.",
+    "starter": "def holdout(rows,n):\n    pass",
+    "hint": "Sort by timestamp before splitting.",
+    "solution": "def holdout(rows,n):\n    ordered=sorted(rows,key=lambda r:r[0])\n    return ordered[:n],ordered[n:]",
+    "tests": "assert holdout([(3,30),(1,10),(2,20)],2)==([(1,10),(2,20)],[(3,30)])\nassert holdout([],0)==([],[])",
+    "question": "Why preserve chronological order?",
     "options": [
-      "Keep features and labels aligned; randomize or preserve chronology according to the task.",
-      "Discard intermediate results",
-      "Always use recursion"
+      "Prevent future leakage",
+      "Increase sample count",
+      "Remove all noise"
     ],
     "answer": 0,
     "packages": []
@@ -1387,15 +1387,6 @@ export const batchFourGuides = {
       "Trace the example and run the boundary tests."
     ]
   },
-  "Train test split": {
-    "why": "Keep features and labels aligned; randomize or preserve chronology according to the task.",
-    "how": "Keep features and labels aligned; randomize or preserve chronology according to the task.",
-    "steps": [
-      "Split paired samples at an explicit training count.",
-      "return x[:n],x[n:],y[:n],y[n:]",
-      "Trace the example and run the boundary tests."
-    ]
-  },
   "Training only standardization": {
     "why": "Fit preprocessing only on training data to avoid leakage.",
     "how": "Fit preprocessing only on training data to avoid leakage.",
@@ -1546,6 +1537,15 @@ export const batchFourGuides = {
       "n=len(labels)",
       "return 1-sum((v/n)**2 for v in Counter(labels).values())",
       "Trace the example and run the boundary tests."
+    ]
+  },
+  "Chronological holdout split": {
+    "why": "Time-series evaluation trains on earlier observations and evaluates on later observations to avoid future leakage.",
+    "how": "Sort by timestamp before splitting.",
+    "steps": [
+      "Sort by timestamp",
+      "Slice at the training boundary",
+      "Evaluate only on later observations"
     ]
   }
 };
