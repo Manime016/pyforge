@@ -144,3 +144,5 @@ button{background:white;color:#344451;border-color:#cdd4d8;font-weight:650}.prim
 .shell .project-grid progress{height:6px}
 @media(max-width:900px){.shell{display:block}.mobile-menu{display:block;position:sticky;top:0;z-index:20;width:100%;border-radius:0;background:#172544;color:white;padding:14px;text-align:left}.shell aside{display:none;position:sticky;top:49px;height:auto;max-height:65vh;z-index:19}.shell aside.menu-open{display:block}.shell aside .nav,.shell aside .lesson{display:flex;width:100%}.shell main{padding:16px}.shell .stage-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.shell .stats{grid-template-columns:1fr}.shell header{padding:18px}.shell .level{font-size:15px;padding:8px}.shell .workspace{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.shell *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.shell aside{overflow-y:auto;min-height:0;} .shell aside .nav{flex-shrink:0;} .shell aside .side-label{flex-shrink:0;} 
