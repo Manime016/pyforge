@@ -1243,3 +1243,938 @@ Object.assign(devToolsThreeGuides,{
     ]
   }
 });
+
+ devToolsThree.push(...[
+  {
+    "id": "DSA-array-traversal",
+    "track": "DSA",
+    "level": 1,
+    "title": "Array traversal",
+    "concept": "Visit each element once; accumulate a result without modifying the input.",
+    "example": "def total(a):\n    s=0\n    for x in a: s+=x\n    return s",
+    "task": "Implement total(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def total(a):\n    pass",
+    "hint": "Visit each element once; accumulate a result without modifying the input.",
+    "solution": "def total(a):\n    s=0\n    for x in a: s+=x\n    return s",
+    "tests": "assert total([])==0\nassert total([2,-3,4])==3\nassert total([0])==0",
+    "question": "Which statement describes array traversal?",
+    "options": [
+      "Visit each element once; accumulate a result without modifying the input..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-linear-search-foundations",
+    "track": "DSA",
+    "level": 1,
+    "title": "Linear search foundations",
+    "concept": "Scan from left to right and return the first matching index, or -1 if absent.",
+    "example": "def find(a,x):\n    for i,v in enumerate(a):\n        if v==x: return i\n    return -1",
+    "task": "Implement find(a,x) according to the concept. Check the normal and boundary cases.",
+    "starter": "def find(a,x):\n    pass",
+    "hint": "Scan from left to right and return the first matching index, or -1 if absent.",
+    "solution": "def find(a,x):\n    for i,v in enumerate(a):\n        if v==x: return i\n    return -1",
+    "tests": "assert find([3,2,2],2)==1\nassert find([],2)==-1\nassert find([1],2)==-1",
+    "question": "Which statement describes linear search foundations?",
+    "options": [
+      "Scan from left to right and return the first matching index, or -1 if absent..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-minimum-by-scanning",
+    "track": "DSA",
+    "level": 1,
+    "title": "Minimum by scanning",
+    "concept": "Maintain the smallest value seen so far; initialize from the first element, not zero.",
+    "example": "def smallest(a):\n    if not a: return None\n    m=a[0]\n    for x in a: m=min(m,x)\n    return m",
+    "task": "Implement smallest(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def smallest(a):\n    pass",
+    "hint": "Maintain the smallest value seen so far; initialize from the first element, not zero.",
+    "solution": "def smallest(a):\n    if not a: return None\n    m=a[0]\n    for x in a: m=min(m,x)\n    return m",
+    "tests": "assert smallest([4,2,8])==2\nassert smallest([-3,-8])==-8\nassert smallest([]) is None",
+    "question": "Which statement describes minimum by scanning?",
+    "options": [
+      "Maintain the smallest value seen so far; initialize from the first element, not zero..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-frequency-map-foundations",
+    "track": "DSA",
+    "level": 1,
+    "title": "Frequency map foundations",
+    "concept": "A dictionary maps each value to its occurrence count. Increment the previous count or start at zero.",
+    "example": "def counts(a):\n    d={}\n    for x in a: d[x]=d.get(x,0)+1\n    return d",
+    "task": "Implement counts(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def counts(a):\n    pass",
+    "hint": "A dictionary maps each value to its occurrence count. Increment the previous count or start at zero.",
+    "solution": "def counts(a):\n    d={}\n    for x in a: d[x]=d.get(x,0)+1\n    return d",
+    "tests": "assert counts([1,2,1])=={1:2,2:1}\nassert counts([])=={}\nassert counts(['a'])=={'a':1}",
+    "question": "Which statement describes frequency map foundations?",
+    "options": [
+      "A dictionary maps each value to its occurrence count.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-stack-foundations",
+    "track": "DSA",
+    "level": 1,
+    "title": "Stack foundations",
+    "concept": "A stack is last-in first-out. Append pushes and pop removes the most recently added item.",
+    "example": "def stack_result(ops):\n    s=[]\n    for x in ops:\n        if x is None:\n            if s: s.pop()\n        else: s.append(x)\n    return s",
+    "task": "Implement stack_result(ops) according to the concept. Check the normal and boundary cases.",
+    "starter": "def stack_result(ops):\n    pass",
+    "hint": "A stack is last-in first-out. Append pushes and pop removes the most recently added item.",
+    "solution": "def stack_result(ops):\n    s=[]\n    for x in ops:\n        if x is None:\n            if s: s.pop()\n        else: s.append(x)\n    return s",
+    "tests": "assert stack_result([1,2,None])==[1]\nassert stack_result([None])==[]\nassert stack_result([0,3])==[0,3]",
+    "question": "Which statement describes stack foundations?",
+    "options": [
+      "A stack is last-in first-out.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-queue-foundations",
+    "track": "DSA",
+    "level": 1,
+    "title": "Queue foundations",
+    "concept": "A queue is first-in first-out. deque.popleft removes the oldest item efficiently.",
+    "example": "def queue_result(ops):\n    from collections import deque\n    q=deque()\n    for x in ops:\n        if x is None:\n            if q: q.popleft()\n        else: q.append(x)\n    return list(q)",
+    "task": "Implement queue_result(ops) according to the concept. Check the normal and boundary cases.",
+    "starter": "def queue_result(ops):\n    pass",
+    "hint": "A queue is first-in first-out. deque.popleft removes the oldest item efficiently.",
+    "solution": "def queue_result(ops):\n    from collections import deque\n    q=deque()\n    for x in ops:\n        if x is None:\n            if q: q.popleft()\n        else: q.append(x)\n    return list(q)",
+    "tests": "assert queue_result([1,2,None])==[2]\nassert queue_result([None])==[]\nassert queue_result([0])==[0]",
+    "question": "Which statement describes queue foundations?",
+    "options": [
+      "A queue is first-in first-out.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-adjacent-pairs",
+    "track": "DSA",
+    "level": 1,
+    "title": "Adjacent pairs",
+    "concept": "Compare neighbors using indices from zero through length minus two; avoid accessing beyond the end.",
+    "example": "def pairs(a):\n    return [(a[i],a[i+1]) for i in range(len(a)-1)]",
+    "task": "Implement pairs(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def pairs(a):\n    pass",
+    "hint": "Compare neighbors using indices from zero through length minus two; avoid accessing beyond the end.",
+    "solution": "def pairs(a):\n    return [(a[i],a[i+1]) for i in range(len(a)-1)]",
+    "tests": "assert pairs([1,2,3])==[(1,2),(2,3)]\nassert pairs([])==[]\nassert pairs([1])==[]",
+    "question": "Which statement describes adjacent pairs?",
+    "options": [
+      "Compare neighbors using indices from zero through length minus two; avoid accessing beyond the end..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-sorted-sequence-check",
+    "track": "DSA",
+    "level": 1,
+    "title": "Sorted sequence check",
+    "concept": "A nondecreasing sequence has no adjacent pair where the left value exceeds the right.",
+    "example": "def ordered(a):\n    return all(a[i]<=a[i+1] for i in range(len(a)-1))",
+    "task": "Implement ordered(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def ordered(a):\n    pass",
+    "hint": "A nondecreasing sequence has no adjacent pair where the left value exceeds the right.",
+    "solution": "def ordered(a):\n    return all(a[i]<=a[i+1] for i in range(len(a)-1))",
+    "tests": "assert ordered([1,1,2])\nassert not ordered([2,1])\nassert ordered([])",
+    "question": "Which statement describes sorted sequence check?",
+    "options": [
+      "A nondecreasing sequence has no adjacent pair where the left value exceeds the right..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-recursion-base-case-foundations",
+    "track": "DSA",
+    "level": 1,
+    "title": "Recursion base case foundations",
+    "concept": "A recursive function must stop at a base case and reduce the problem on each call.",
+    "example": "def countdown(n):\n    if n<=0: return []\n    return [n]+countdown(n-1)",
+    "task": "Implement countdown(n) according to the concept. Check the normal and boundary cases.",
+    "starter": "def countdown(n):\n    pass",
+    "hint": "A recursive function must stop at a base case and reduce the problem on each call.",
+    "solution": "def countdown(n):\n    if n<=0: return []\n    return [n]+countdown(n-1)",
+    "tests": "assert countdown(3)==[3,2,1]\nassert countdown(0)==[]\nassert countdown(-1)==[]",
+    "question": "Which statement describes recursion base case foundations?",
+    "options": [
+      "A recursive function must stop at a base case and reduce the problem on each call..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "DSA-operation-counting",
+    "track": "DSA",
+    "level": 1,
+    "title": "Operation counting",
+    "concept": "Time complexity describes growth, not exact seconds. A loop over n elements performs n visits; nested full loops perform n squared visits.",
+    "example": "def visits(n):\n    count=0\n    for i in range(n):\n        for j in range(n): count+=1\n    return count",
+    "task": "Implement visits(n) according to the concept. Check the normal and boundary cases.",
+    "starter": "def visits(n):\n    pass",
+    "hint": "Time complexity describes growth, not exact seconds. A loop over n elements performs n visits; nested full loops perform n squared visits.",
+    "solution": "def visits(n):\n    count=0\n    for i in range(n):\n        for j in range(n): count+=1\n    return count",
+    "tests": "assert visits(3)==9\nassert visits(0)==0\nassert visits(1)==1",
+    "question": "Which statement describes operation counting?",
+    "options": [
+      "Time complexity describes growth, not exact seconds.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-request-path-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Request path foundations",
+    "concept": "A path identifies a resource; a path parameter selects one item. This exercise models lookup logic without an HTTP server.",
+    "example": "def lookup(items,id):\n    return (200,items[id]) if id in items else (404,None)",
+    "task": "Implement lookup(items,id) according to the concept. Check the normal and boundary cases.",
+    "starter": "def lookup(items,id):\n    pass",
+    "hint": "A path identifies a resource; a path parameter selects one item. This exercise models lookup logic without an HTTP server.",
+    "solution": "def lookup(items,id):\n    return (200,items[id]) if id in items else (404,None)",
+    "tests": "assert lookup({1:'book'},1)==(200,'book')\nassert lookup({},1)==(404,None)\nassert lookup({0:'x'},0)==(200,'x')",
+    "question": "Which statement describes request path foundations?",
+    "options": [
+      "A path identifies a resource; a path parameter selects one item.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-query-parameter-defaults",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Query parameter defaults",
+    "concept": "Optional query parameters have defaults. Validate pagination limits before querying a database.",
+    "example": "def limit(value=None):\n    if value is None: return 10\n    if not 1<=value<=100: raise ValueError('limit')\n    return value",
+    "task": "Implement limit(value=None) according to the concept. Check the normal and boundary cases.",
+    "starter": "def limit(value=None):\n    pass",
+    "hint": "Optional query parameters have defaults. Validate pagination limits before querying a database.",
+    "solution": "def limit(value=None):\n    if value is None: return 10\n    if not 1<=value<=100: raise ValueError('limit')\n    return value",
+    "tests": "assert limit()==10\nassert limit(100)==100\ntry: limit(0)\nexcept ValueError: pass\nelse: raise AssertionError('invalid limit accepted')",
+    "question": "Which statement describes query parameter defaults?",
+    "options": [
+      "Optional query parameters have defaults.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-json-response-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "JSON response foundations",
+    "concept": "A JSON response contains serializable data. Convert internal values into an explicit public response dictionary.",
+    "example": "def public(user):\n    return {'id':user['id'],'name':user['name']}",
+    "task": "Implement public(user) according to the concept. Check the normal and boundary cases.",
+    "starter": "def public(user):\n    pass",
+    "hint": "A JSON response contains serializable data. Convert internal values into an explicit public response dictionary.",
+    "solution": "def public(user):\n    return {'id':user['id'],'name':user['name']}",
+    "tests": "assert public({'id':1,'name':'A','password':'secret'})=={'id':1,'name':'A'}\nassert public({'id':2,'name':''})=={'id':2,'name':''}\nassert 'password' not in public({'id':3,'name':'B','password':'x'})",
+    "question": "Which statement describes json response foundations?",
+    "options": [
+      "A JSON response contains serializable data.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-request-validation-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Request validation foundations",
+    "concept": "Validate required fields before business logic. A real FastAPI endpoint typically uses Pydantic; this exercise models the validation rule.",
+    "example": "def valid(data):\n    return isinstance(data.get('title'),str) and bool(data['title'].strip())",
+    "task": "Implement valid(data) according to the concept. Check the normal and boundary cases.",
+    "starter": "def valid(data):\n    pass",
+    "hint": "Validate required fields before business logic. A real FastAPI endpoint typically uses Pydantic; this exercise models the validation rule.",
+    "solution": "def valid(data):\n    return isinstance(data.get('title'),str) and bool(data['title'].strip())",
+    "tests": "assert valid({'title':'Learn'})\nassert not valid({})\nassert not valid({'title':' '})",
+    "question": "Which statement describes request validation foundations?",
+    "options": [
+      "Validate required fields before business logic.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-http-status-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "HTTP status foundations",
+    "concept": "Use 201 for creation, 404 for missing resources and 409 for conflicts. Status codes communicate outcomes to clients.",
+    "example": "def status(outcome):\n    return {'created':201,'missing':404,'conflict':409}[outcome]",
+    "task": "Implement status(outcome) according to the concept. Check the normal and boundary cases.",
+    "starter": "def status(outcome):\n    pass",
+    "hint": "Use 201 for creation, 404 for missing resources and 409 for conflicts. Status codes communicate outcomes to clients.",
+    "solution": "def status(outcome):\n    return {'created':201,'missing':404,'conflict':409}[outcome]",
+    "tests": "assert status('created')==201\nassert status('missing')==404\nassert status('conflict')==409",
+    "question": "Which statement describes http status foundations?",
+    "options": [
+      "Use 201 for creation, 404 for missing resources and 409 for conflicts.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-create-resource-service",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Create resource service",
+    "concept": "Creation assigns a unique identifier and stores a new record. This in-memory exercise models service logic, not persistent storage.",
+    "example": "def create(items,title):\n    id=max(items,default=0)+1\n    items[id]=title\n    return id",
+    "task": "Implement create(items,title) according to the concept. Check the normal and boundary cases.",
+    "starter": "def create(items,title):\n    pass",
+    "hint": "Creation assigns a unique identifier and stores a new record. This in-memory exercise models service logic, not persistent storage.",
+    "solution": "def create(items,title):\n    id=max(items,default=0)+1\n    items[id]=title\n    return id",
+    "tests": "a={}\nassert create(a,'A')==1\nassert create(a,'B')==2\nassert a=={1:'A',2:'B'}",
+    "question": "Which statement describes create resource service?",
+    "options": [
+      "Creation assigns a unique identifier and stores a new record.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-update-resource-service",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Update resource service",
+    "concept": "An update must distinguish a missing resource from a successful modification.",
+    "example": "def update(items,id,title):\n    if id not in items: return False\n    items[id]=title\n    return True",
+    "task": "Implement update(items,id,title) according to the concept. Check the normal and boundary cases.",
+    "starter": "def update(items,id,title):\n    pass",
+    "hint": "An update must distinguish a missing resource from a successful modification.",
+    "solution": "def update(items,id,title):\n    if id not in items: return False\n    items[id]=title\n    return True",
+    "tests": "a={1:'A'}\nassert update(a,1,'B') and a[1]=='B'\nassert not update(a,2,'C')\nassert 2 not in a",
+    "question": "Which statement describes update resource service?",
+    "options": [
+      "An update must distinguish a missing resource from a successful modification..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-delete-resource-service",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Delete resource service",
+    "concept": "Delete only the requested resource; report whether it existed.",
+    "example": "def delete(items,id):\n    if id not in items: return False\n    del items[id]\n    return True",
+    "task": "Implement delete(items,id) according to the concept. Check the normal and boundary cases.",
+    "starter": "def delete(items,id):\n    pass",
+    "hint": "Delete only the requested resource; report whether it existed.",
+    "solution": "def delete(items,id):\n    if id not in items: return False\n    del items[id]\n    return True",
+    "tests": "a={1:'A',2:'B'}\nassert delete(a,1)\nassert a=={2:'B'}\nassert not delete(a,1)",
+    "question": "Which statement describes delete resource service?",
+    "options": [
+      "Delete only the requested resource; report whether it existed..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-dependency-injection-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Dependency injection foundations",
+    "concept": "Pass a dependency into a function rather than constructing it inside; this allows a test replacement.",
+    "example": "def greet(get_name):\n    return 'Hello '+get_name()",
+    "task": "Implement greet(get_name) according to the concept. Check the normal and boundary cases.",
+    "starter": "def greet(get_name):\n    pass",
+    "hint": "Pass a dependency into a function rather than constructing it inside; this allows a test replacement.",
+    "solution": "def greet(get_name):\n    return 'Hello '+get_name()",
+    "tests": "assert greet(lambda:'A')=='Hello A'\nassert greet(lambda:'B')=='Hello B'\nassert greet(lambda:'')=='Hello '",
+    "question": "Which statement describes dependency injection foundations?",
+    "options": [
+      "Pass a dependency into a function rather than constructing it inside; this allows a test replacement..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "FastAPI-ownership-check-foundations",
+    "track": "FastAPI",
+    "level": 1,
+    "title": "Ownership check foundations",
+    "concept": "Authentication identifies a user; authorization checks whether that user may access a resource.",
+    "example": "def allowed(user_id,record):\n    return user_id is not None and user_id==record.get('owner_id')",
+    "task": "Implement allowed(user_id,record) according to the concept. Check the normal and boundary cases.",
+    "starter": "def allowed(user_id,record):\n    pass",
+    "hint": "Authentication identifies a user; authorization checks whether that user may access a resource.",
+    "solution": "def allowed(user_id,record):\n    return user_id is not None and user_id==record.get('owner_id')",
+    "tests": "assert allowed(1,{'owner_id':1})\nassert not allowed(2,{'owner_id':1})\nassert not allowed(None,{})",
+    "question": "Which statement describes ownership check foundations?",
+    "options": [
+      "Authentication identifies a user; authorization checks whether that user may access a resource..",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-features-and-labels-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Features and labels foundations",
+    "concept": "Features are model inputs; labels are target outputs in supervised learning. Separate them before training.",
+    "example": "def split(rows):\n    return [r[:-1] for r in rows],[r[-1] for r in rows]",
+    "task": "Implement split(rows) according to the concept. Check the normal and boundary cases.",
+    "starter": "def split(rows):\n    pass",
+    "hint": "Features are model inputs; labels are target outputs in supervised learning. Separate them before training.",
+    "solution": "def split(rows):\n    return [r[:-1] for r in rows],[r[-1] for r in rows]",
+    "tests": "assert split([[1,2,0],[3,4,1]])==([[1,2],[3,4]],[0,1])\nassert split([])==([],[])\nassert split([[5,1]])==([[5]],[1])",
+    "question": "Which statement describes features and labels foundations?",
+    "options": [
+      "Features are model inputs; labels are target outputs in supervised learning.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-mean-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Mean foundations",
+    "concept": "The arithmetic mean is sum divided by count. Empty data has no defined mean.",
+    "example": "def mean(a):\n    if not a: raise ValueError('empty')\n    return sum(a)/len(a)",
+    "task": "Implement mean(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def mean(a):\n    pass",
+    "hint": "The arithmetic mean is sum divided by count. Empty data has no defined mean.",
+    "solution": "def mean(a):\n    if not a: raise ValueError('empty')\n    return sum(a)/len(a)",
+    "tests": "assert mean([2,4])==3\nassert mean([-2,2])==0\ntry: mean([])\nexcept ValueError: pass\nelse: raise AssertionError('empty accepted')",
+    "question": "Which statement describes mean foundations?",
+    "options": [
+      "The arithmetic mean is sum divided by count.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-median-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Median foundations",
+    "concept": "Sort values and choose the middle; for even length average the two middle values. Median is less sensitive to outliers than mean.",
+    "example": "def median(a):\n    if not a: raise ValueError('empty')\n    b=sorted(a); n=len(b)\n    return b[n//2] if n%2 else (b[n//2-1]+b[n//2])/2",
+    "task": "Implement median(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def median(a):\n    pass",
+    "hint": "Sort values and choose the middle; for even length average the two middle values. Median is less sensitive to outliers than mean.",
+    "solution": "def median(a):\n    if not a: raise ValueError('empty')\n    b=sorted(a); n=len(b)\n    return b[n//2] if n%2 else (b[n//2-1]+b[n//2])/2",
+    "tests": "assert median([9,1,3])==3\nassert median([1,5])==3\nassert median([7])==7",
+    "question": "Which statement describes median foundations?",
+    "options": [
+      "Sort values and choose the middle; for even length average the two middle values.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-missing-data-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Missing data foundations",
+    "concept": "Missing values must be handled explicitly. Zero is a valid measurement, not a missing value.",
+    "example": "def clean(a):\n    return [x for x in a if x is not None]",
+    "task": "Implement clean(a) according to the concept. Check the normal and boundary cases.",
+    "starter": "def clean(a):\n    pass",
+    "hint": "Missing values must be handled explicitly. Zero is a valid measurement, not a missing value.",
+    "solution": "def clean(a):\n    return [x for x in a if x is not None]",
+    "tests": "assert clean([0,None,2])==[0,2]\nassert clean([None])==[]\nassert clean([])==[]",
+    "question": "Which statement describes missing data foundations?",
+    "options": [
+      "Missing values must be handled explicitly.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-numeric-feature-vectors",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Numeric feature vectors",
+    "concept": "A feature vector is an ordered sequence of numeric inputs. Keep the same feature order during training and inference.",
+    "example": "def vector(row,keys):\n    return [float(row[k]) for k in keys]",
+    "task": "Implement vector(row,keys) according to the concept. Check the normal and boundary cases.",
+    "starter": "def vector(row,keys):\n    pass",
+    "hint": "A feature vector is an ordered sequence of numeric inputs. Keep the same feature order during training and inference.",
+    "solution": "def vector(row,keys):\n    return [float(row[k]) for k in keys]",
+    "tests": "assert vector({'a':1,'b':2},['b','a'])==[2.,1.]\nassert vector({},[])==[]\nassert vector({'x':0},['x'])==[0.]",
+    "question": "Which statement describes numeric feature vectors?",
+    "options": [
+      "A feature vector is an ordered sequence of numeric inputs.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-dot-product-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Dot product foundations",
+    "concept": "A linear model multiplies each feature by its weight and sums the products. Feature and weight counts must match.",
+    "example": "def dot(a,b):\n    if len(a)!=len(b): raise ValueError('shape')\n    return sum(x*y for x,y in zip(a,b))",
+    "task": "Implement dot(a,b) according to the concept. Check the normal and boundary cases.",
+    "starter": "def dot(a,b):\n    pass",
+    "hint": "A linear model multiplies each feature by its weight and sums the products. Feature and weight counts must match.",
+    "solution": "def dot(a,b):\n    if len(a)!=len(b): raise ValueError('shape')\n    return sum(x*y for x,y in zip(a,b))",
+    "tests": "assert dot([1,2],[3,4])==11\nassert dot([],[])==0\ntry: dot([1],[])\nexcept ValueError: pass\nelse: raise AssertionError('shape mismatch')",
+    "question": "Which statement describes dot product foundations?",
+    "options": [
+      "A linear model multiplies each feature by its weight and sums the products.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-linear-prediction-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Linear prediction foundations",
+    "concept": "A linear prediction is weighted input plus bias. Training estimates the weights; inference uses them.",
+    "example": "def predict(x,w,b):\n    return x*w+b",
+    "task": "Implement predict(x,w,b) according to the concept. Check the normal and boundary cases.",
+    "starter": "def predict(x,w,b):\n    pass",
+    "hint": "A linear prediction is weighted input plus bias. Training estimates the weights; inference uses them.",
+    "solution": "def predict(x,w,b):\n    return x*w+b",
+    "tests": "assert predict(3,2,1)==7\nassert predict(0,2,1)==1\nassert predict(-2,3,0)==-6",
+    "question": "Which statement describes linear prediction foundations?",
+    "options": [
+      "A linear prediction is weighted input plus bias.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-classification-threshold-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Classification threshold foundations",
+    "concept": "A binary classifier can turn a score into a label using a threshold. Changing the threshold changes which examples are positive.",
+    "example": "def classify(score,threshold=.5):\n    return int(score>=threshold)",
+    "task": "Implement classify(score,threshold=.5) according to the concept. Check the normal and boundary cases.",
+    "starter": "def classify(score,threshold=.5):\n    pass",
+    "hint": "A binary classifier can turn a score into a label using a threshold. Changing the threshold changes which examples are positive.",
+    "solution": "def classify(score,threshold=.5):\n    return int(score>=threshold)",
+    "tests": "assert classify(.5)==1\nassert classify(.49)==0\nassert classify(.7,.8)==0",
+    "question": "Which statement describes classification threshold foundations?",
+    "options": [
+      "A binary classifier can turn a score into a label using a threshold.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-accuracy-foundations",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Accuracy foundations",
+    "concept": "Accuracy is the fraction of correct predictions. It can be misleading when one class dominates.",
+    "example": "def accuracy(y,p):\n    if not y or len(y)!=len(p): raise ValueError('shape')\n    return sum(a==b for a,b in zip(y,p))/len(y)",
+    "task": "Implement accuracy(y,p) according to the concept. Check the normal and boundary cases.",
+    "starter": "def accuracy(y,p):\n    pass",
+    "hint": "Accuracy is the fraction of correct predictions. It can be misleading when one class dominates.",
+    "solution": "def accuracy(y,p):\n    if not y or len(y)!=len(p): raise ValueError('shape')\n    return sum(a==b for a,b in zip(y,p))/len(y)",
+    "tests": "assert accuracy([1,0],[1,1])==.5\nassert accuracy([0],[0])==1\nassert accuracy([1],[0])==0",
+    "question": "Which statement describes accuracy foundations?",
+    "options": [
+      "Accuracy is the fraction of correct predictions.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  },
+  {
+    "id": "AI/ML-training-and-evaluation-separation",
+    "track": "AI/ML",
+    "level": 1,
+    "title": "Training and evaluation separation",
+    "concept": "Hold out examples for evaluation; never use test data to fit preprocessing or model parameters. This exercise uses a deterministic ordered split.",
+    "example": "def holdout(rows,n):\n    if not 0<n<len(rows): raise ValueError('split')\n    return rows[:-n],rows[-n:]",
+    "task": "Implement holdout(rows,n) according to the concept. Check the normal and boundary cases.",
+    "starter": "def holdout(rows,n):\n    pass",
+    "hint": "Hold out examples for evaluation; never use test data to fit preprocessing or model parameters. This exercise uses a deterministic ordered split.",
+    "solution": "def holdout(rows,n):\n    if not 0<n<len(rows): raise ValueError('split')\n    return rows[:-n],rows[-n:]",
+    "tests": "assert holdout([1,2,3],1)==([1,2],[3])\nassert holdout([1,2,3],2)==([1],[2,3])\ntry: holdout([1],1)\nexcept ValueError: pass\nelse: raise AssertionError('invalid split')",
+    "question": "Which statement describes training and evaluation separation?",
+    "options": [
+      "Hold out examples for evaluation; never use test data to fit preprocessing or model parameters.",
+      "The operation can ignore all input values.",
+      "The result must always be a nonempty list."
+    ],
+    "answer": 0,
+    "packages": []
+  }
+]);
+Object.assign(devToolsThreeGuides,{
+  "Array traversal": {
+    "why": "Visit each element once; accumulate a result without modifying the input.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Visit each element once; accumulate a result without modifying the input.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Linear search foundations": {
+    "why": "Scan from left to right and return the first matching index, or -1 if absent.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Scan from left to right and return the first matching index, or -1 if absent.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Minimum by scanning": {
+    "why": "Maintain the smallest value seen so far; initialize from the first element, not zero.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Maintain the smallest value seen so far; initialize from the first element, not zero.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Frequency map foundations": {
+    "why": "A dictionary maps each value to its occurrence count. Increment the previous count or start at zero.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A dictionary maps each value to its occurrence count. Increment the previous count or start at zero.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Stack foundations": {
+    "why": "A stack is last-in first-out. Append pushes and pop removes the most recently added item.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A stack is last-in first-out. Append pushes and pop removes the most recently added item.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Queue foundations": {
+    "why": "A queue is first-in first-out. deque.popleft removes the oldest item efficiently.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A queue is first-in first-out. deque.popleft removes the oldest item efficiently.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Adjacent pairs": {
+    "why": "Compare neighbors using indices from zero through length minus two; avoid accessing beyond the end.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Compare neighbors using indices from zero through length minus two; avoid accessing beyond the end.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Sorted sequence check": {
+    "why": "A nondecreasing sequence has no adjacent pair where the left value exceeds the right.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A nondecreasing sequence has no adjacent pair where the left value exceeds the right.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Recursion base case foundations": {
+    "why": "A recursive function must stop at a base case and reduce the problem on each call.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A recursive function must stop at a base case and reduce the problem on each call.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Operation counting": {
+    "why": "Time complexity describes growth, not exact seconds. A loop over n elements performs n visits; nested full loops perform n squared visits.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Time complexity describes growth, not exact seconds. A loop over n elements performs n visits; nested full loops perform n squared visits.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Request path foundations": {
+    "why": "A path identifies a resource; a path parameter selects one item. This exercise models lookup logic without an HTTP server.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A path identifies a resource; a path parameter selects one item. This exercise models lookup logic without an HTTP server.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Query parameter defaults": {
+    "why": "Optional query parameters have defaults. Validate pagination limits before querying a database.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Optional query parameters have defaults. Validate pagination limits before querying a database.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "JSON response foundations": {
+    "why": "A JSON response contains serializable data. Convert internal values into an explicit public response dictionary.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A JSON response contains serializable data. Convert internal values into an explicit public response dictionary.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Request validation foundations": {
+    "why": "Validate required fields before business logic. A real FastAPI endpoint typically uses Pydantic; this exercise models the validation rule.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Validate required fields before business logic. A real FastAPI endpoint typically uses Pydantic; this exercise models the validation rule.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "HTTP status foundations": {
+    "why": "Use 201 for creation, 404 for missing resources and 409 for conflicts. Status codes communicate outcomes to clients.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Use 201 for creation, 404 for missing resources and 409 for conflicts. Status codes communicate outcomes to clients.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Create resource service": {
+    "why": "Creation assigns a unique identifier and stores a new record. This in-memory exercise models service logic, not persistent storage.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Creation assigns a unique identifier and stores a new record. This in-memory exercise models service logic, not persistent storage.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Update resource service": {
+    "why": "An update must distinguish a missing resource from a successful modification.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "An update must distinguish a missing resource from a successful modification.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Delete resource service": {
+    "why": "Delete only the requested resource; report whether it existed.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Delete only the requested resource; report whether it existed.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Dependency injection foundations": {
+    "why": "Pass a dependency into a function rather than constructing it inside; this allows a test replacement.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Pass a dependency into a function rather than constructing it inside; this allows a test replacement.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Ownership check foundations": {
+    "why": "Authentication identifies a user; authorization checks whether that user may access a resource.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Authentication identifies a user; authorization checks whether that user may access a resource.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Features and labels foundations": {
+    "why": "Features are model inputs; labels are target outputs in supervised learning. Separate them before training.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Features are model inputs; labels are target outputs in supervised learning. Separate them before training.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Mean foundations": {
+    "why": "The arithmetic mean is sum divided by count. Empty data has no defined mean.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "The arithmetic mean is sum divided by count. Empty data has no defined mean.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Median foundations": {
+    "why": "Sort values and choose the middle; for even length average the two middle values. Median is less sensitive to outliers than mean.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Sort values and choose the middle; for even length average the two middle values. Median is less sensitive to outliers than mean.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Missing data foundations": {
+    "why": "Missing values must be handled explicitly. Zero is a valid measurement, not a missing value.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Missing values must be handled explicitly. Zero is a valid measurement, not a missing value.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Numeric feature vectors": {
+    "why": "A feature vector is an ordered sequence of numeric inputs. Keep the same feature order during training and inference.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A feature vector is an ordered sequence of numeric inputs. Keep the same feature order during training and inference.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Dot product foundations": {
+    "why": "A linear model multiplies each feature by its weight and sums the products. Feature and weight counts must match.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A linear model multiplies each feature by its weight and sums the products. Feature and weight counts must match.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Linear prediction foundations": {
+    "why": "A linear prediction is weighted input plus bias. Training estimates the weights; inference uses them.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A linear prediction is weighted input plus bias. Training estimates the weights; inference uses them.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Classification threshold foundations": {
+    "why": "A binary classifier can turn a score into a label using a threshold. Changing the threshold changes which examples are positive.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "A binary classifier can turn a score into a label using a threshold. Changing the threshold changes which examples are positive.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Accuracy foundations": {
+    "why": "Accuracy is the fraction of correct predictions. It can be misleading when one class dominates.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Accuracy is the fraction of correct predictions. It can be misleading when one class dominates.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  },
+  "Training and evaluation separation": {
+    "why": "Hold out examples for evaluation; never use test data to fit preprocessing or model parameters. This exercise uses a deterministic ordered split.",
+    "how": "Trace the example with a small input, then implement the function without copying it.",
+    "steps": [
+      "Hold out examples for evaluation; never use test data to fit preprocessing or model parameters. This exercise uses a deterministic ordered split.",
+      "Identify the input and expected return value.",
+      "Trace a normal case and an empty or boundary case.",
+      "Run the tests and inspect any failed assertion."
+    ]
+  }
+});
