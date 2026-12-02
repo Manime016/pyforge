@@ -11,7 +11,9 @@ for(const l of lessons){
  assert(Number.isInteger(l.answer)&&l.answer>=0&&l.answer<l.options.length,l.id+' invalid answer');
  assert(guides[l.title]?.steps?.length,l.id+' missing walkthrough');
  if(l.track==='Python'||l.track==='DSA'){
- const result=spawnSync(process.env.PYTHON||'python',['-c',l.solution+'\n'+l.tests],{encoding:'utf8',timeout:10000});
+ const source=l.solution+'\n'+l.tests;
+ const harness=l.id==='Python-async-concurrency' ? 'import asyncio\nasync def __lesson_test():\n'+source.split('\n').map(line=>'    '+line).join('\n')+'\nasyncio.run(__lesson_test())' : source;
+ const result=spawnSync(process.env.PYTHON||'python',['-c',harness],{encoding:'utf8',timeout:10000});
  assert.equal(result.status,0,l.id+' failed: '+(result.stderr||result.error||''));
  }
 }
