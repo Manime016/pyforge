@@ -1,3 +1,4 @@
+import {sqlBatchThree} from './sqlBatchThree.js';
 import {sqlBatchTwo} from './sqlBatchTwo.js';
 import {sqlBatchOne} from './sqlBatchOne.js';
 import {batchFiveC} from './batchFiveC.js';
@@ -110,3 +111,5 @@ lessons.push(...batchFiveC);
 lessons.push(...sqlBatchOne);
 
 lessons.push(...sqlBatchTwo);
+
+lessons.push(...sqlBatchThree);
