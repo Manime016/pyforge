@@ -1,3 +1,4 @@
+import {sqlBatchFourGuides} from './sqlBatchFour.js';
 import {sqlBatchThreeGuides} from './sqlBatchThree.js';
 import {sqlBatchTwoGuides} from './sqlBatchTwo.js';
 import {sqlBatchOneGuides} from './sqlBatchOne.js';
@@ -43,3 +44,5 @@ Object.assign(guides,sqlBatchOneGuides);
 Object.assign(guides,sqlBatchTwoGuides);
 
 Object.assign(guides,sqlBatchThreeGuides);
+
+Object.assign(guides,sqlBatchFourGuides);
