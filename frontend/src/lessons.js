@@ -1,3 +1,4 @@
+import {devToolsOne} from './devToolsOne.js';
 import {sqlBatchFour} from './sqlBatchFour.js';
 import {sqlBatchThree} from './sqlBatchThree.js';
 import {sqlBatchTwo} from './sqlBatchTwo.js';
@@ -11,7 +12,7 @@ import {batchTwo} from './pythonDsaBatchTwo.js';
 import {pythonBatchOne} from './pythonBatchOne.js';
 import {expandedLessons} from './curriculumExpansion.js';
 const L=(track,level,title,concept,example,task,starter,hint,solution,tests,question,options,answer,packages=[])=>({id:track+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),track,level,title,concept,example,task,starter,hint,solution,tests,question,options,answer,packages});
-export const tracks=['Python','DSA','FastAPI','AI/ML','SQL'];
+export const tracks=['Python','DSA','FastAPI','AI/ML','SQL','Developer Tools'];
 export const lessons=[
 L('Python',1,'Comprehensions','A comprehension transforms or filters an iterable. Read it as a loop followed by a condition.','[x*x for x in range(5) if x%2==0] # [0,4,16]','Return squares of positive numbers.','def squares(nums):\n    pass','Filter x > 0 before collecting x*x.','def squares(nums):\n    return [x*x for x in nums if x>0]','assert squares([-2,0,3,4]) == [9,16]\nassert squares([])==[]','What does the if clause do?',['Filters input','Sorts input','Stops the loop'],0),
 L('Python',2,'Generators','yield suspends a function and preserves its local state. Generators produce values lazily instead of allocating a whole list.','def count(n):\n    for i in range(n):\n        yield i','Yield even integers below n.','def evens(n):\n    pass','Use range with a step of two.','def evens(n):\n    yield from range(0,n,2)','import types\nassert isinstance(evens(5),types.GeneratorType)\nassert list(evens(5))==[0,2,4]\nassert list(evens(0))==[]','What does next() do?',['Restarts the function','Resumes until next yield','Returns every value'],1),
@@ -116,3 +117,5 @@ lessons.push(...sqlBatchTwo);
 lessons.push(...sqlBatchThree);
 
 lessons.push(...sqlBatchFour);
+
+lessons.push(...devToolsOne);
