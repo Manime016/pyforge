@@ -1,3 +1,4 @@
+import {sqlBatchOneGuides} from './sqlBatchOne.js';
 import {batchFiveCGuides} from './batchFiveC.js';
 import {batchFiveBGuides} from './batchFiveB.js';
 import {batchFiveAGuides} from './batchFiveA.js';
@@ -34,3 +35,5 @@ Object.assign(guides,batchFiveAGuides);
 Object.assign(guides,batchFiveBGuides);
 
 Object.assign(guides,batchFiveCGuides);
+
+Object.assign(guides,sqlBatchOneGuides);
