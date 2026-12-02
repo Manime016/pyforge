@@ -1,3 +1,4 @@
+import {pythonBatchOne} from './pythonBatchOne.js';
 import {expandedLessons} from './curriculumExpansion.js';
 const L=(track,level,title,concept,example,task,starter,hint,solution,tests,question,options,answer,packages=[])=>({id:track+'-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),track,level,title,concept,example,task,starter,hint,solution,tests,question,options,answer,packages});
 export const tracks=['Python','DSA','FastAPI','AI/ML'];
@@ -83,3 +84,5 @@ L("AI/ML",3,"Inference input validation","A deployed model needs strict input va
 );
 
 lessons.push(...expandedLessons);
+
+lessons.push(...pythonBatchOne);
