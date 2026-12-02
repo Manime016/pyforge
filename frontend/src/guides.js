@@ -1,3 +1,4 @@
+import {batchFourGuides} from './batchFour.js';
 import {batchThreeGuides} from './batchThree.js';
 import {batchTwoGuides} from './pythonDsaBatchTwo.js';
 import {pythonBatchOneGuides} from './pythonBatchOne.js';
@@ -22,3 +23,5 @@ Object.assign(guides,pythonBatchOneGuides);
 Object.assign(guides,batchTwoGuides);
 
 Object.assign(guides,batchThreeGuides);
+
+Object.assign(guides,batchFourGuides);
