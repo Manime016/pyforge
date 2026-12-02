@@ -1,3 +1,4 @@
+import {batchThree} from './batchThree.js';
 import {batchTwo} from './pythonDsaBatchTwo.js';
 import {pythonBatchOne} from './pythonBatchOne.js';
 import {expandedLessons} from './curriculumExpansion.js';
@@ -89,3 +90,5 @@ lessons.push(...expandedLessons);
 lessons.push(...pythonBatchOne);
 
 lessons.push(...batchTwo);
+
+lessons.push(...batchThree);
